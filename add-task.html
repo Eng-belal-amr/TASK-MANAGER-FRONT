@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Task - Task Manager</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .hero-section {
+      background: linear-gradient(135deg, #4C6EF5, #364FC7);
+    }
+    
+    /* Dark Mode Styles */
+    .dark-mode {
+      background-color: #0f0f0f;
+      color: #e0e0e0;
+      transition: all 0.3s ease;
+    }
+
+    .dark-mode .hero-section {
+      background: linear-gradient(135deg, #2d3748, #4a5568) !important;
+    }
+
+    .dark-mode .navbar-dark {
+      background-color: #1a202c !important;
+    }
+
+    .dark-mode .bg-dark {
+      background-color: #1a202c !important;
+    }
+
+    .dark-mode footer.bg-dark {
+      background-color: #1a202c !important;
+    }
+
+    .dark-mode .card {
+      background-color: #1a1a1a;
+      border-color: #333;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .bg-light {
+      background-color: #1a1a1a !important;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .text-muted {
+      color: #a0a0a0 !important;
+    }
+
+    .dark-mode .form-control {
+      background-color: #1a1a1a;
+      border-color: #333;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .form-control:focus {
+      background-color: #1a1a1a;
+      border-color: #4C6EF5;
+      color: #e0e0e0;
+      box-shadow: 0 0 0 0.2rem rgba(76, 110, 245, 0.25);
+    }
+
+    .dark-mode .form-select {
+      background-color: #1a1a1a;
+      border-color: #333;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .form-select:focus {
+      background-color: #1a1a1a;
+      border-color: #4C6EF5;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .btn-outline-secondary {
+      border-color: #555;
+      color: #a0a0a0;
+    }
+
+    .dark-mode .btn-outline-secondary:hover {
+      background-color: #333;
+      border-color: #666;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .btn-link {
+      color: #4C6EF5;
+    }
+
+    .dark-mode .btn-link:hover {
+      color: #364FC7;
+    }
+
+    .dark-mode .form-text {
+      color: #a0a0a0 !important;
+    }
+
+    /* Dark Mode Toggle Button */
+    .dark-mode-toggle {
+      background: transparent;
+      border: 2px solid #6c757d;
+      color: #6c757d;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-left: 10px;
+    }
+
+    .dark-mode-toggle:hover {
+      border-color: #4C6EF5;
+      color: #4C6EF5;
+      transform: rotate(15deg);
+    }
+
+    .dark-mode .dark-mode-toggle {
+      border-color: #a0a0a0;
+      color: #ffd700;
+    }
+
+    .dark-mode .dark-mode-toggle:hover {
+      border-color: #ffd700;
+      color: #ffd700;
+    }
+
+    .dark-mode .shadow {
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.4) !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">📝 Task Manager</a>
+      
+      <!-- Dark Mode Toggle -->
+      <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+        <i class="bi bi-moon"></i>
+      </button>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="tasks.html">Tasks</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="add-task.html">Add Task</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HEADER SECTION -->
+  <header class="hero-section py-4">
+    <div class="container text-center text-white">
+      <h1 class="fw-bold mb-3" id="page-title">Add New Task</h1>
+      <p class="lead">Create a new task to organize your work</p>
+    </div>
+  </header>
+
+  <!-- ADD TASK FORM -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="card shadow">
+            <div class="card-body p-4">
+              <form id="task-form">
+                <div class="mb-3">
+                  <label for="task-title" class="form-label fw-bold">Task Title *</label>
+                  <input type="text" class="form-control form-control-lg" id="task-title" 
+                         placeholder="Enter task title" required>
+                  <div class="form-text">Give your task a clear and descriptive title.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="task-description" class="form-label fw-bold">Description</label>
+                  <textarea class="form-control" id="task-description" rows="4" 
+                            placeholder="Enter task description (optional)"></textarea>
+                  <div class="form-text">Add details about your task (optional).</div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="task-priority" class="form-label fw-bold">Priority *</label>
+                      <select class="form-select" id="task-priority" required>
+                        <option value="">Select priority</option>
+                        <option value="high">High</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="low">Low</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="task-due-date" class="form-label fw-bold">Due Date</label>
+                      <input type="date" class="form-control" id="task-due-date">
+                      <div class="form-text">Set a deadline for your task (optional).</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="task-status" class="form-label fw-bold">Status</label>
+                  <select class="form-select" id="task-status">
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                  </select>
+                </div>
+
+                <div class="d-flex gap-3">
+                  <button type="submit" class="btn btn-primary btn-lg flex-fill" id="submit-btn">
+                    <i class="bi bi-plus-circle"></i> Add Task
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary btn-lg" onclick="clearForm()">
+                    <i class="bi bi-arrow-clockwise"></i> Clear
+                  </button>
+                </div>
+
+                <div class="mt-3">
+                  <a href="tasks.html" class="btn btn-link text-decoration-none">
+                    <i class="bi bi-arrow-left"></i> Back to Tasks
+                  </a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4 bg-dark text-center text-white">
+    <div class="container">
+      <p class="mb-0">&copy; 2025 Task Manager. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  
+  <script>
+    // Dark Mode Functions
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const isDarkMode = document.body.classList.contains('dark-mode');
+      localStorage.setItem('darkMode', isDarkMode);
+      
+      // Update toggle button icon
+      const toggleBtn = document.querySelector('.dark-mode-toggle i');
+      if (isDarkMode) {
+        toggleBtn.className = 'bi bi-sun';
+        toggleBtn.title = 'Switch to Light Mode';
+      } else {
+        toggleBtn.className = 'bi bi-moon';
+        toggleBtn.title = 'Switch to Dark Mode';
+      }
+    }
+
+    function loadDarkMode() {
+      const darkMode = localStorage.getItem('darkMode') === 'true';
+      if (darkMode) {
+        document.body.classList.add('dark-mode');
+        const toggleBtn = document.querySelector('.dark-mode-toggle i');
+        if (toggleBtn) {
+          toggleBtn.className = 'bi bi-sun';
+          toggleBtn.title = 'Switch to Light Mode';
+        }
+      }
+    }
+
+    // Get URL parameters to check if we're in edit mode
+    const urlParams = new URLSearchParams(window.location.search);
+    const editTaskId = urlParams.get('edit');
+    let isEditMode = false;
+    let currentTaskId = null;
+
+    // Task Management Functions
+    function getTasksFromStorage() {
+      const tasks = localStorage.getItem('tasks');
+      return tasks ? JSON.parse(tasks) : [];
+    }
+
+    function saveTasksToStorage(tasks) {
+      localStorage.setItem('tasks', JSON.stringify(tasks));
+    }
+
+    function generateTaskId() {
+      return Date.now(); // Simple ID generation using timestamp
+    }
+
+    function loadTaskForEditing(taskId) {
+      const tasks = getTasksFromStorage();
+      const task = tasks.find(t => t.id == taskId);
+      
+      if (task) {
+        // Fill form with task data
+        document.getElementById('task-title').value = task.title;
+        document.getElementById('task-description').value = task.description || '';
+        document.getElementById('task-priority').value = task.priority;
+        document.getElementById('task-due-date').value = task.dueDate || '';
+        document.getElementById('task-status').value = task.status;
+        
+        // Update UI for edit mode
+        document.getElementById('page-title').textContent = 'Edit Task';
+        document.getElementById('submit-btn').innerHTML = '<i class="bi bi-check-circle"></i> Update Task';
+        document.getElementById('submit-btn').classList.remove('btn-primary');
+        document.getElementById('submit-btn').classList.add('btn-success');
+      } else {
+        alert('Task not found!');
+        window.location.href = 'add-task.html';
+      }
+    }
+
+    function clearForm() {
+      document.getElementById('task-form').reset();
+      if (isEditMode) {
+        // If in edit mode, redirect to add task mode
+        window.location.href = 'add-task.html';
+      }
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      
+      // Get form values
+      const title = document.getElementById('task-title').value.trim();
+      const description = document.getElementById('task-description').value.trim();
+      const priority = document.getElementById('task-priority').value;
+      const dueDate = document.getElementById('task-due-date').value;
+      const status = document.getElementById('task-status').value;
+
+      // Basic validation
+      if (!title) {
+        alert('Please enter a task title!');
+        return;
+      }
+
+      if (!priority) {
+        alert('Please select a priority!');
+        return;
+      }
+
+      let tasks = getTasksFromStorage();
+      
+      if (isEditMode) {
+        // Update existing task
+        const taskIndex = tasks.findIndex(task => task.id == currentTaskId);
+        if (taskIndex !== -1) {
+          tasks[taskIndex] = {
+            ...tasks[taskIndex],
+            title,
+            description,
+            priority,
+            dueDate,
+            status,
+            updatedAt: new Date().toISOString().split('T')[0]
+          };
+          saveTasksToStorage(tasks);
+          alert('Task updated successfully!');
+          window.location.href = 'tasks.html';
+        }
+      } else {
+        // Add new task
+        const newTask = {
+          id: generateTaskId(),
+          title,
+          description,
+          priority,
+          dueDate,
+          status,
+          createdAt: new Date().toISOString().split('T')[0],
+          updatedAt: new Date().toISOString().split('T')[0]
+        };
+
+        tasks.push(newTask);
+        saveTasksToStorage(tasks);
+        alert('Task added successfully!');
+        window.location.href = 'tasks.html';
+      }
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      loadDarkMode();
+      
+      const taskForm = document.getElementById('task-form');
+      taskForm.addEventListener('submit', handleFormSubmit);
+
+      // Set minimum date to today for due date
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('task-due-date').min = today;
+
+      // Check if we're in edit mode
+      if (editTaskId) {
+        isEditMode = true;
+        currentTaskId = editTaskId;
+        loadTaskForEditing(editTaskId);
+      }
+    });
+
+    // Add sample tasks if no tasks exist (for testing)
+    function initializeSampleTasks() {
+      const tasks = getTasksFromStorage();
+      if (tasks.length === 0) {
+        const sampleTasks = [
+          {
+            id: generateTaskId(),
+            title: "Complete project proposal",
+            description: "Finish the project proposal document and send to client",
+            priority: "high",
+            status: "pending",
+            dueDate: "2024-12-20",
+            createdAt: "2024-12-15",
+            updatedAt: "2024-12-15"
+          },
+          {
+            id: generateTaskId(),
+            title: "Buy groceries",
+            description: "Milk, Eggs, Bread, Fruits",
+            priority: "medium",
+            status: "pending",
+            dueDate: "2024-12-18",
+            createdAt: "2024-12-15",
+            updatedAt: "2024-12-15"
+          },
+          {
+            id: generateTaskId(),
+            title: "Schedule meeting with team",
+            description: "Plan weekly team meeting",
+            priority: "high",
+            status: "completed",
+            dueDate: "2024-12-16",
+            createdAt: "2024-12-14",
+            updatedAt: "2024-12-14"
+          }
+        ];
+        saveTasksToStorage(sampleTasks);
+      }
+    }
+
+    // Uncomment the line below to initialize sample tasks on first load
+    // initializeSampleTasks();
+  </script>
+</body>
+</html>

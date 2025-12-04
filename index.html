@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .hero-section {
+      background: linear-gradient(135deg, #4C6EF5, #364FC7);
+    }
+    .card {
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    
+    /* Dark Mode Styles */
+    .dark-mode {
+      background-color: #0f0f0f;
+      color: #e0e0e0;
+      transition: all 0.3s ease;
+    }
+
+    .dark-mode .hero-section {
+      background: linear-gradient(135deg, #2d3748, #4a5568) !important;
+    }
+
+    .dark-mode .navbar-dark {
+      background-color: #1a202c !important;
+    }
+
+    .dark-mode .bg-dark {
+      background-color: #1a202c !important;
+    }
+
+    .dark-mode footer.bg-dark {
+      background-color: #1a202c !important;
+    }
+
+    .dark-mode .card {
+      background-color: #1a1a1a;
+      border-color: #333;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .bg-light {
+      background-color: #1a1a1a !important;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .text-muted {
+      color: #a0a0a0 !important;
+    }
+
+    .dark-mode .form-control {
+      background-color: #1a1a1a;
+      border-color: #333;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .form-control:focus {
+      background-color: #1a1a1a;
+      border-color: #4C6EF5;
+      color: #e0e0e0;
+      box-shadow: 0 0 0 0.2rem rgba(76, 110, 245, 0.25);
+    }
+
+    .dark-mode .form-select {
+      background-color: #1a1a1a;
+      border-color: #333;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .form-select:focus {
+      background-color: #1a1a1a;
+      border-color: #4C6EF5;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .btn-outline-secondary {
+      border-color: #555;
+      color: #a0a0a0;
+    }
+
+    .dark-mode .btn-outline-secondary:hover {
+      background-color: #333;
+      border-color: #666;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .table {
+      color: #e0e0e0;
+    }
+
+    .dark-mode .table-hover tbody tr:hover {
+      background-color: #222;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .modal-content {
+      background-color: #1a1a1a;
+      color: #e0e0e0;
+      border-color: #333;
+    }
+
+    .dark-mode .modal-header {
+      border-bottom-color: #333;
+    }
+
+    .dark-mode .modal-footer {
+      border-top-color: #333;
+    }
+
+    .dark-mode .list-group-item {
+      background-color: #1a1a1a;
+      border-color: #333;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .border {
+      border-color: #333 !important;
+    }
+
+    .dark-mode .shadow-sm {
+      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.4) !important;
+    }
+
+    .dark-mode .shadow {
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.4) !important;
+    }
+
+    .dark-mode .shadow-lg {
+      box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.4) !important;
+    }
+
+    /* Dark Mode Toggle Button */
+    .dark-mode-toggle {
+      background: transparent;
+      border: 2px solid #6c757d;
+      color: #6c757d;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-left: 10px;
+    }
+
+    .dark-mode-toggle:hover {
+      border-color: #4C6EF5;
+      color: #4C6EF5;
+      transform: rotate(15deg);
+    }
+
+    .dark-mode .dark-mode-toggle {
+      border-color: #a0a0a0;
+      color: #ffd700;
+    }
+
+    .dark-mode .dark-mode-toggle:hover {
+      border-color: #ffd700;
+      color: #ffd700;
+    }
+</style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">📝 Task Manager</a>
+    
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+      <i class="bi bi-moon"></i>
+    </button>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <!-- باقي الروابط تبقى زي ما هي -->
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="tasks.html">Tasks</a></li>
+        <li class="nav-item"><a class="nav-link" href="add-task.html">Add Task</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero-section py-5">
+    <div class="container text-center text-white">
+      <h1 class="fw-bold display-4 mb-4">Welcome to Your Task Manager</h1>
+      <p class="lead mb-4">Organize your day. Manage your tasks. Boost your productivity.</p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="tasks.html" class="btn btn-light btn-lg fw-bold px-4 py-2">View Tasks</a>
+        <a href="add-task.html" class="btn btn-outline-light btn-lg fw-bold px-4 py-2">Add New Task</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- FEATURES SECTION -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5">Why Use Our Task Manager?</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0 text-center p-4">
+            <div class="card-body">
+              <div class="mb-3">
+                <i class="bi bi-check-circle-fill text-primary" style="font-size: 2rem;"></i>
+              </div>
+              <h5 class="card-title fw-bold mb-3">Easy to Use</h5>
+              <p class="card-text">Simple and clean interface to manage your daily tasks without confusion.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0 text-center p-4">
+            <div class="card-body">
+              <div class="mb-3">
+                <i class="bi bi-pin-angle-fill text-success" style="font-size: 2rem;"></i>
+              </div>
+              <h5 class="card-title fw-bold mb-3">Organized Tasks</h5>
+              <p class="card-text">Create, edit, delete, and mark tasks as completed in seconds.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0 text-center p-4">
+            <div class="card-body">
+              <div class="mb-3">
+                <i class="bi bi-device-ssd-fill text-warning" style="font-size: 2rem;"></i>
+              </div>
+              <h5 class="card-title fw-bold mb-3">Saved Automatically</h5>
+              <p class="card-text">Your tasks are saved locally. No login required, no data loss.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="py-5 bg-light">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-3">Ready to Start?</h2>
+      <p class="lead mb-4">Add your first task now and take control of your day!</p>
+      <a href="add-task.html" class="btn btn-primary btn-lg px-4 py-2">Add Your First Task</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4 bg-dark text-center text-white">
+    <div class="container">
+      <p class="mb-0">&copy; 2025 Task Manager. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+  // Dark Mode Functions
+  function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+    const isDarkMode = document.body.classList.contains('dark-mode');
+    localStorage.setItem('darkMode', isDarkMode);
+    
+    // Update toggle button icon
+    const toggleBtn = document.querySelector('.dark-mode-toggle i');
+    if (isDarkMode) {
+      toggleBtn.className = 'bi bi-sun';
+      toggleBtn.title = 'Switch to Light Mode';
+    } else {
+      toggleBtn.className = 'bi bi-moon';
+      toggleBtn.title = 'Switch to Dark Mode';
+    }
+  }
+
+  // Load dark mode preference
+  function loadDarkMode() {
+    const darkMode = localStorage.getItem('darkMode') === 'true';
+    if (darkMode) {
+      document.body.classList.add('dark-mode');
+      const toggleBtn = document.querySelector('.dark-mode-toggle i');
+      if (toggleBtn) {
+        toggleBtn.className = 'bi bi-sun';
+        toggleBtn.title = 'Switch to Light Mode';
+      }
+    }
+  }
+
+  // Initialize dark mode when page loads
+  document.addEventListener('DOMContentLoaded', function() {
+    loadDarkMode();
+  });
+</script>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</body>
+</html>

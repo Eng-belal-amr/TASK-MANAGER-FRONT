@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasks </title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .hero-section {
+      background: linear-gradient(135deg, #4C6EF5, #364FC7);
+    }
+    .task-completed {
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+    .task-card {
+      transition: transform 0.2s ease;
+    }
+    .task-card:hover {
+      transform: translateY(-2px);
+    }
+    .priority-high { border-left: 4px solid #dc3545; }
+    .priority-medium { border-left: 4px solid #ffc107; }
+    .priority-low { border-left: 4px solid #198754; }
+    
+    /* Dark Mode Styles */
+    .dark-mode {
+      background-color: #0f0f0f;
+      color: #e0e0e0;
+      transition: all 0.3s ease;
+    }
+
+    .dark-mode .hero-section {
+      background: linear-gradient(135deg, #2d3748, #4a5568) !important;
+    }
+
+    .dark-mode .navbar-dark {
+      background-color: #1a202c !important;
+    }
+
+    .dark-mode .bg-dark {
+      background-color: #1a202c !important;
+    }
+
+    .dark-mode footer.bg-dark {
+      background-color: #1a202c !important;
+    }
+
+    .dark-mode .card {
+      background-color: #1a1a1a;
+      border-color: #333;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .bg-light {
+      background-color: #1a1a1a !important;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .text-muted {
+      color: #a0a0a0 !important;
+    }
+
+    .dark-mode .form-control {
+      background-color: #1a1a1a;
+      border-color: #333;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .form-control:focus {
+      background-color: #1a1a1a;
+      border-color: #4C6EF5;
+      color: #e0e0e0;
+      box-shadow: 0 0 0 0.2rem rgba(76, 110, 245, 0.25);
+    }
+
+    .dark-mode .form-select {
+      background-color: #1a1a1a;
+      border-color: #333;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .form-select:focus {
+      background-color: #1a1a1a;
+      border-color: #4C6EF5;
+      color: #e0e0e0;
+    }
+
+    .dark-mode .btn-outline-secondary {
+      border-color: #555;
+      color: #a0a0a0;
+    }
+
+    .dark-mode .btn-outline-secondary:hover {
+      background-color: #333;
+      border-color: #666;
+      color: #e0e0e0;
+    }
+
+    /* Dark Mode Toggle Button */
+    .dark-mode-toggle {
+      background: transparent;
+      border: 2px solid #6c757d;
+      color: #6c757d;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-left: 10px;
+    }
+
+    .dark-mode-toggle:hover {
+      border-color: #4C6EF5;
+      color: #4C6EF5;
+      transform: rotate(15deg);
+    }
+
+    .dark-mode .dark-mode-toggle {
+      border-color: #a0a0a0;
+      color: #ffd700;
+    }
+
+    .dark-mode .dark-mode-toggle:hover {
+      border-color: #ffd700;
+      color: #ffd700;
+    }
+
+    /* Dark Mode for Tasks Page */
+    .dark-mode .task-completed {
+      background-color: #2d2d2d !important;
+      opacity: 0.7;
+    }
+
+    .dark-mode .priority-high {
+      border-left-color: #e53e3e !important;
+    }
+
+    .dark-mode .priority-medium {
+      border-left-color: #d69e2e !important;
+    }
+
+    .dark-mode .priority-low {
+      border-left-color: #38a169 !important;
+    }
+
+    .dark-mode .badge.bg-danger {
+      background-color: #e53e3e !important;
+    }
+
+    .dark-mode .badge.bg-warning {
+      background-color: #d69e2e !important;
+      color: #1a202c !important;
+    }
+
+    .dark-mode .badge.bg-success {
+      background-color: #38a169 !important;
+    }
+
+    .dark-mode .card-header.bg-light {
+      background-color: #2d3748 !important;
+      color: #e0e0e0 !important;
+      border-bottom-color: #4a5568 !important;
+    }
+
+    .dark-mode .form-check-input {
+      background-color: #2d3748;
+      border-color: #4a5568;
+    }
+
+    .dark-mode .form-check-input:checked {
+      background-color: #4C6EF5;
+      border-color: #4C6EF5;
+    }
+
+    .dark-mode .btn-outline-primary {
+      border-color: #4C6EF5;
+      color: #4C6EF5;
+    }
+
+    .dark-mode .btn-outline-primary:hover {
+      background-color: #4C6EF5;
+      border-color: #4C6EF5;
+      color: white;
+    }
+
+    .dark-mode .btn-outline-danger {
+      border-color: #e53e3e;
+      color: #e53e3e;
+    }
+
+    .dark-mode .btn-outline-danger:hover {
+      background-color: #e53e3e;
+      border-color: #e53e3e;
+      color: white;
+    }
+
+    .dark-mode .bg-primary { background-color: #2c5282 !important; }
+    .dark-mode .bg-success { background-color: #276749 !important; }
+    .dark-mode .bg-warning { background-color: #744210 !important; }
+    .dark-mode .bg-info { background-color: #2c5282 !important; }
+</style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">📝 Task Manager</a>
+      <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+      <i class="bi bi-moon"></i>
+    </button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="tasks.html">Tasks</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="add-task.html">Add Task</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HEADER SECTION -->
+  <header class="hero-section py-4">
+    <div class="container text-center text-white">
+      <h1 class="fw-bold mb-3">Your Tasks</h1>
+      <p class="lead">Manage and organize all your tasks in one place</p>
+    </div>
+  </header>
+
+  <!-- TASKS SECTION -->
+  <section class="py-5">
+    <div class="container">
+      <!-- Tasks Summary -->
+      <div class="row mb-4">
+        <div class="col-md-3">
+          <div class="card text-center bg-primary text-white">
+            <div class="card-body">
+              <h3 id="total-tasks">0</h3>
+              <p class="mb-0">Total Tasks</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-center bg-success text-white">
+            <div class="card-body">
+              <h3 id="completed-tasks">0</h3>
+              <p class="mb-0">Completed</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-center bg-warning text-white">
+            <div class="card-body">
+              <h3 id="pending-tasks">0</h3>
+              <p class="mb-0">Pending</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-center bg-info text-white">
+            <div class="card-body">
+              <h3 id="high-priority">0</h3>
+              <p class="mb-0">High Priority</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tasks Filter -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body">
+              <div class="row g-3 align-items-center">
+                <div class="col-md-4">
+                  <label class="form-label">Filter by Status:</label>
+                  <select class="form-select" id="status-filter" onchange="filterTasks()">
+                    <option value="all">All Tasks</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Filter by Priority:</label>
+                  <select class="form-select" id="priority-filter" onchange="filterTasks()">
+                    <option value="all">All Priorities</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Search:</label>
+                  <input type="text" class="form-control" id="search-tasks" placeholder="Search tasks..." onkeyup="filterTasks()">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tasks List -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+              <h5 class="card-title mb-0">Your Task List</h5>
+              <a href="add-task.html" class="btn btn-primary btn-sm">
+                <i class="bi bi-plus-circle"></i> Add New Task
+              </a>
+            </div>
+            <div class="card-body">
+              <div id="tasks-container">
+                <!-- Tasks will be loaded here dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4 bg-dark text-center text-white">
+    <div class="container">
+      <p class="mb-0">&copy; 2025 Task Manager. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  
+<script>
+    // Dark Mode Functions
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const isDarkMode = document.body.classList.contains('dark-mode');
+      localStorage.setItem('darkMode', isDarkMode);
+      
+      // Update toggle button icon
+      const toggleBtn = document.querySelector('.dark-mode-toggle i');
+      if (isDarkMode) {
+        toggleBtn.className = 'bi bi-sun';
+        toggleBtn.title = 'Switch to Light Mode';
+      } else {
+        toggleBtn.className = 'bi bi-moon';
+        toggleBtn.title = 'Switch to Dark Mode';
+      }
+    }
+
+    function loadDarkMode() {
+      const darkMode = localStorage.getItem('darkMode') === 'true';
+      if (darkMode) {
+        document.body.classList.add('dark-mode');
+        const toggleBtn = document.querySelector('.dark-mode-toggle i');
+        if (toggleBtn) {
+          toggleBtn.className = 'bi bi-sun';
+          toggleBtn.title = 'Switch to Light Mode';
+        }
+      }
+    }
+
+    // Load dark mode when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      loadDarkMode();
+      loadTasks();
+      updateTaskSummary();
+    });
+
+    // باقي دوال الـ tasks تفضل زي ما هي
+    // Task Management Functions
+    function getTasksFromStorage() {
+      const tasks = localStorage.getItem('tasks');
+      return tasks ? JSON.parse(tasks) : [];
+    }
+
+    function saveTasksToStorage(tasks) {
+      localStorage.setItem('tasks', JSON.stringify(tasks));
+    }
+
+    function getPriorityClass(priority) {
+      switch(priority) {
+        case 'high': return 'priority-high';
+        case 'medium': return 'priority-medium';
+        case 'low': return 'priority-low';
+        default: return '';
+      }
+    }
+
+    function getPriorityBadgeClass(priority) {
+      switch(priority) {
+        case 'high': return 'bg-danger';
+        case 'medium': return 'bg-warning';
+        case 'low': return 'bg-success';
+        default: return 'bg-secondary';
+      }
+    }
+
+    function formatDate(dateString) {
+      if (!dateString) return 'No due date';
+      const date = new Date(dateString);
+      return date.toLocaleDateString('en-US', { 
+        year: 'numeric', 
+        month: 'short', 
+        day: 'numeric' 
+      });
+    }
+
+    function loadTasks() {
+      const tasksContainer = document.getElementById('tasks-container');
+      const tasks = getTasksFromStorage();
+      
+      if (tasks.length === 0) {
+        tasksContainer.innerHTML = `
+          <div class="text-center py-5">
+            <i class="bi bi-inbox" style="font-size: 3rem; color: #6c757d;"></i>
+            <h5 class="mt-3 text-muted">No tasks found</h5>
+            <p class="text-muted">Start by adding your first task!</p>
+            <a href="add-task.html" class="btn btn-primary">Add New Task</a>
+          </div>
+        `;
+        return;
+      }
+
+      displayTasks(tasks);
+    }
+
+    function displayTasks(tasks) {
+      const tasksContainer = document.getElementById('tasks-container');
+      
+      if (tasks.length === 0) {
+        tasksContainer.innerHTML = `
+          <div class="text-center py-4">
+            <p class="text-muted">No tasks match your filters.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let tasksHTML = '';
+      tasks.forEach(task => {
+        const priorityClass = getPriorityClass(task.priority);
+        const priorityBadgeClass = getPriorityBadgeClass(task.priority);
+        const statusClass = task.status === 'completed' ? 'task-completed' : '';
+        
+        tasksHTML += `
+          <div class="card task-card mb-3 ${priorityClass} ${statusClass}" data-task-id="${task.id}">
+            <div class="card-body">
+              <div class="row align-items-center">
+                <div class="col-md-1 text-center">
+                  <input type="checkbox" class="form-check-input" ${task.status === 'completed' ? 'checked' : ''} 
+                         onchange="toggleTaskStatus(${task.id})" style="transform: scale(1.2);">
+                </div>
+                <div class="col-md-6">
+                  <h5 class="card-title mb-2">${task.title}</h5>
+                  ${task.description ? `<p class="card-text text-muted mb-2">${task.description}</p>` : ''}
+                  <small class="text-muted">
+                    <i class="bi bi-calendar"></i> Due: ${formatDate(task.dueDate)}
+                  </small>
+                </div>
+                <div class="col-md-2">
+                  <span class="badge ${priorityBadgeClass}">${task.priority.toUpperCase()}</span>
+                  <br>
+                  <small class="text-muted mt-1 d-block">${task.status === 'completed' ? 'Completed' : 'Pending'}</small>
+                </div>
+                <div class="col-md-3 text-end">
+                  <button class="btn btn-sm btn-outline-primary me-1" onclick="editTask(${task.id})">
+                    <i class="bi bi-pencil"></i> Edit
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger" onclick="deleteTask(${task.id})">
+                    <i class="bi bi-trash"></i> Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      tasksContainer.innerHTML = tasksHTML;
+    }
+
+    function filterTasks() {
+      const statusFilter = document.getElementById('status-filter').value;
+      const priorityFilter = document.getElementById('priority-filter').value;
+      const searchTerm = document.getElementById('search-tasks').value.toLowerCase();
+      
+      let tasks = getTasksFromStorage();
+
+      // Apply filters
+      if (statusFilter !== 'all') {
+        tasks = tasks.filter(task => task.status === statusFilter);
+      }
+      
+      if (priorityFilter !== 'all') {
+        tasks = tasks.filter(task => task.priority === priorityFilter);
+      }
+      
+      if (searchTerm) {
+        tasks = tasks.filter(task => 
+          task.title.toLowerCase().includes(searchTerm) || 
+          (task.description && task.description.toLowerCase().includes(searchTerm))
+        );
+      }
+
+      displayTasks(tasks);
+      updateTaskSummary();
+    }
+
+    function updateTaskSummary() {
+      const tasks = getTasksFromStorage();
+      const totalTasks = tasks.length;
+      const completedTasks = tasks.filter(task => task.status === 'completed').length;
+      const pendingTasks = totalTasks - completedTasks;
+      const highPriority = tasks.filter(task => task.priority === 'high').length;
+
+      document.getElementById('total-tasks').textContent = totalTasks;
+      document.getElementById('completed-tasks').textContent = completedTasks;
+      document.getElementById('pending-tasks').textContent = pendingTasks;
+      document.getElementById('high-priority').textContent = highPriority;
+    }
+
+    function toggleTaskStatus(taskId) {
+      let tasks = getTasksFromStorage();
+      const taskIndex = tasks.findIndex(task => task.id === taskId);
+      
+      if (taskIndex !== -1) {
+        tasks[taskIndex].status = tasks[taskIndex].status === 'completed' ? 'pending' : 'completed';
+        saveTasksToStorage(tasks);
+        filterTasks(); // Refresh the display with current filters
+      }
+    }
+
+    function editTask(taskId) {
+      // Redirect to add-task page with edit mode
+      window.location.href = `add-task.html?edit=${taskId}`;
+    }
+
+    function deleteTask(taskId) {
+      if (confirm('Are you sure you want to delete this task?')) {
+        let tasks = getTasksFromStorage();
+        tasks = tasks.filter(task => task.id !== taskId);
+        saveTasksToStorage(tasks);
+        filterTasks(); // Refresh the display
+      }
+    }
+</script>
+</body>
+</html>
